@@ -1,0 +1,82 @@
+@if (project(); as project) {
+  <article>
+    <a class="back m muted" routerLink="/" fragment="progetti">← {{ t('Projects') }}</a>
+    <h1 class="h detail-title">{{ project.title }}</h1>
+
+    @if (project.work_experience) {
+      <dl class="meta">
+        <div>
+          <dt class="m muted">{{ t('Context') }}</dt>
+          <dd>{{ project.work_experience.title }}</dd>
+        </div>
+        <div>
+          <dt class="m muted">{{ t('Company') }}</dt>
+          <dd>{{ project.work_experience.company.name }}</dd>
+        </div>
+      </dl>
+    } @else {
+      <ul class="tags">
+        <li class="tag m">{{ t('Personal Project') }}</li>
+      </ul>
+    }
+
+    <div class="split">
+      <h2 class="h subtitle">{{ t('What it does') }}</h2>
+      <p class="lead">{{ project.description }}</p>
+    </div>
+
+    <div class="split">
+      <h2 class="h subtitle">{{ t('Stack') }}</h2>
+      <ul class="tags">
+        @for (technology of project.technologies; track technology.uuid) {
+          <li class="tag m">
+            <span>{{ technology.name }}</span>
+            <span class="muted"> {{ technology.level }} / 5 </span>
+          </li>
+        }
+      </ul>
+    </div>
+    @if (repositories().length > 0) {
+      <div class="split">
+        <h2 class="h subtitle">
+          @if (repositories().length == 1) {
+            {{ t('Repository') }}
+          } @else {
+            {{ t('Repositories') }}
+          }
+        </h2>
+        <ul class="a-hov">
+          @for (repository of repositories(); track repository.uuid) {
+            <li>
+              <a [href]="repository.url" target="_blank" rel="noopener">{{ repository.label }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (project.is_portfolio) {
+      <div>
+        <h2 class="h subtitle">{{ t('Architecture') }}</h2>
+        <app-diagram [ariaLabel]="t('Architecture diagram')" [errorLabel]="t('Diagram unavailable')" />
+      </div>
+    }
+
+    <nav class="pager m" [attr.aria-label]="t('Other projects')">
+      @if (pager().prev; as prev) {
+        <a [routerLink]="['/progetti', prev.uuid]">← {{ prev.title }}</a>
+      } @else {
+        <span></span>
+      }
+      @if (pager().next; as next) {
+        <a [routerLink]="['/progetti', next.uuid]">{{ next.title }} →</a>
+      }
+    </nav>
+  </article>
+} @else {
+  @if (loaded() === true) {
+    <p class="back m">{{ t('Project not found.') }} <a routerLink="/">← {{ t('Home') }}</a></p>
+  } @else {
+    <p class="back m">{{ t('Loading...') }}</p>
+  }
+}

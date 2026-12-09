@@ -1,0 +1,101 @@
+<header class="hero">
+  <div class="duo hero__top">
+    <h1 class="h hero__name">{{ personal().name }}<br />{{ personal().surname }}</h1>
+    <p class="lead hero__lead">{{ overview().short_text }}</p>
+  </div>
+  <div class="hero__meta">
+    <p class="m muted">{{ personal().job_role }} · {{ personal().location }}</p>
+    <div class="cta__actions">
+      <a class="btn btn--accent m" [routerLink]="['/cv']">{{ t('CV') }} →</a>
+      <a class="m hov" [href]="'mailto:' + personal().email">{{ personal().email }}</a>
+      <a class="m hov" href="https://github.com/unholyzara" target="_blank" rel="noopener">
+        GitHub
+      </a>
+      <a
+        class="m hov"
+        href="https://it.linkedin.com/in/mattia-zaramella-b47771245"
+        target="_blank"
+        rel="noopener"
+      >
+        linkedin
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="duo">
+  <section class="section" id="esperienza" aria-labelledby="esperienza-title">
+    <p class="m muted"><span class="section-number">01</span> / {{ t('Section') }}</p>
+    <h2 class="h section__title" id="esperienza-title">{{ t('Experience') }}</h2>
+    <app-carousel [label]="t('Experience')">
+      @for (experience of experiences(); track experience.uuid) {
+        <li class="card">
+          <a class="card__link" [routerLink]="['/esperienza', experience.uuid]">
+            <span class="card__head">
+              <span class="m muted"
+                >{{ experience.start_date }} – {{ experience.end_date ?? t('Ongoing') }}</span
+              >
+              <span class="h card__title">{{ experience.title }}</span>
+              <span class="card__sub">{{ experience.company.name }}</span>
+            </span>
+            <span class="card__foot">
+              <span class="card__tech muted">{{ experience.technologies | joinNames }}</span>
+              <span class="card__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      }
+    </app-carousel>
+  </section>
+
+  <section class="section" id="progetti" aria-labelledby="progetti-title">
+    <p class="m muted"><span class="section-number">02</span> / {{ t('Section') }}</p>
+    <h2 class="h section__title" id="progetti-title">{{ t('Projects') }}</h2>
+    <app-carousel [label]="t('Projects')">
+      @for (project of projects(); track project.uuid; let i = $index) {
+        <li class="card">
+          <a class="card__link" [routerLink]="['/progetti', project.uuid]">
+            <span class="card__head">
+              <span class="m muted">{{ i | ordinal }}</span>
+              <span class="h card__title">{{ project.title }}</span>
+            </span>
+            <span class="card__foot">
+              <span class="card__tech muted">{{ project.technologies | joinNames }}</span>
+              <span class="card__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      }
+    </app-carousel>
+  </section>
+</div>
+
+<div class="duo">
+  <section class="section" id="formazione" aria-labelledby="formazione-title">
+    <p class="m muted"><span class="section-number">03</span> / {{ t('Section') }}</p>
+    <h2 class="h section__title" id="formazione-title">{{ t('Education') }}</h2>
+    <ul class="list">
+      @for (education of educations(); track education.uuid) {
+        <li class="row row--date">
+          <span class="m">{{ education.start_date }} – {{ education.end_date ?? t('Ongoing') }}</span>
+          <span>
+            {{ education.qualification }} · {{ education.field_of_study }}
+            <span class="row__sub muted">{{ education.institution }}</span>
+          </span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="skills-title">
+    <p class="m muted"><span class="section-number">04</span> / {{ t('Section') }}</p>
+    <h2 class="h section__title" id="skills-title">{{ t('Technologies used') }}</h2>
+    <ul class="tags">
+      @for (technology of technologies(); track technology.uuid) {
+        <li class="tag m">
+          <span>{{ technology.name }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+</div>

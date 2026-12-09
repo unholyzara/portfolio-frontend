@@ -1,0 +1,109 @@
+@if (experience(); as experience) {
+  <article>
+    <a class="back m muted hov" routerLink="/" fragment="esperienza">← {{ t('Experience') }}</a>
+    <h1 class="h detail-title">{{ experience.title }}</h1>
+
+    <div class="split split--top">
+      <dl class="aside">
+        <dt class="m muted">{{ t('Company') }}</dt>
+        <dd class="aside__lead">{{ experience.company.name }}</dd>
+        <dt class="m muted">{{ t('Period') }}</dt>
+        <dd>{{ experience.start_date }} – {{ experience.end_date ?? t('Ongoing') }}</dd>
+        <dt class="m muted">{{ t('Website') }}</dt>
+        <dd>
+          @if (experience.company.website; as website) {
+            <a class="hov" [href]="website" target="_blank" rel="noopener">{{ website }}</a>
+          }
+        </dd>
+        <hr class="separator" />
+        @if (experience.technologies.length > 0) {
+          <dt class="m muted">{{ t('Technologies used') }}</dt>
+          <dd>
+            <ul class="tags">
+              @for (tech of experience.technologies; track tech.uuid) {
+                <li class="tag m">
+                  <span>{{ tech.name }}</span>
+                  <span class="muted"> {{ tech.level }} / 5 </span>
+                </li>
+              }
+            </ul>
+          </dd>
+        }
+        @if (experience.technical_skills.length > 0) {
+          <dt class="m muted">{{ t('Technical skills') }}</dt>
+          <dd>
+            <ul class="tags">
+              @for (skill of experience.technical_skills; track skill.uuid) {
+                <li class="tag m">{{ skill.name }}</li>
+              }
+            </ul>
+          </dd>
+        }
+
+        @if (experience.soft_skills.length > 0) {
+          <dt class="m muted">{{ t('Soft skills') }}</dt>
+          <dd>
+            <ul class="tags">
+              @for (skill of experience.soft_skills; track skill.uuid) {
+                <li class="tag m">{{ skill.name }}</li>
+              }
+            </ul>
+          </dd>
+        }
+      </dl>
+
+      <div>
+        <p class="lead">{{ experience.description }}</p>
+
+        @if (responsibilities().length > 0) {
+          <h2 class="h subtitle">{{ t('Responsibilities') }}</h2>
+          <ul class="list">
+            @for (responsibility of responsibilities(); track responsibility.uuid; let i = $index) {
+              <li class="row row--index">
+                <span class="m">{{ i | ordinal }}</span>
+                <span>{{ responsibility.description }}</span>
+              </li>
+            }
+          </ul>
+        }
+
+        @if (projects().length > 0) {
+          <h2 class="h subtitle">{{ t('Projects') }}</h2>
+          <app-carousel [label]="t('Projects')">
+            @for (project of projects(); track project.uuid; let i = $index) {
+              <li class="card">
+                <a class="card__link" [routerLink]="['/progetti', project.uuid]">
+                  <span class="card__head">
+                    <span class="m muted">{{ i | ordinal }}</span>
+                    <span class="h card__title">{{ project.title }}</span>
+                  </span>
+                  <span class="card__foot">
+                    <span class="card__tech muted">{{ project.technologies | joinNames }}</span>
+                    <span class="card__arrow" aria-hidden="true">→</span>
+                  </span>
+                </a>
+              </li>
+            }
+          </app-carousel>
+        }
+      </div>
+    </div>
+
+    <nav class="pager m a-hov" [attr.aria-label]="t('Other experiences')">
+      @if (pager().prev; as prev) {
+        <a [routerLink]="['/esperienza', prev.uuid]">← {{ prev.title }}</a>
+      } @else {
+        <span></span>
+      }
+      @if (pager().next; as next) {
+        <a [routerLink]="['/esperienza', next.uuid]">{{ next.title }} →</a>
+      }
+    </nav>
+  </article>
+} @else {
+  @if (loaded() === true) {
+    <p class="back m">{{ t('Experience not found.') }} <a routerLink="/">← {{ t('Home') }}</a></p>
+  } @else {
+    <p class="back m">{{ t('Loading...') }}</p>
+  }
+}
